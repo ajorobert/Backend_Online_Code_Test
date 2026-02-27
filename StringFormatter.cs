@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Linq;
 
 namespace PointsBet_Backend_Online_Code_Test
 {
@@ -14,21 +15,16 @@ namespace PointsBet_Backend_Online_Code_Test
     */
     public class StringFormatter
     {
-
-        //Code to improve
-        public static string ToCommaSepatatedList(string[] items, string quote)
+        /*
+            Fixed function name typo.
+            Added input sanitation to handle empty array.
+            No check added for quote parameter to handle the scenario of list building without quote.
+            Using LINQ to avoid loop and using the Join list for efficiency and readability.
+        */
+        public static string ToCommaSeparatedList(string[] items, string quote)
         {
-            StringBuilder qry = new StringBuilder(string.Format("{0}{1}{0}", quote, items[0]));
-
-            if (items.Length > 1)
-            {
-                for (int i = 1; i < items.Length; i++)
-                {
-                    qry.Append(string.Format(", {0}{1}{0}", quote, items[i]));
-                }
-            }
-
-            return qry.ToString();
+            if (items == null || items.Length == 0) return string.Empty;
+            return string.Join(", ", items.Select(item => $"{quote}{item}{quote}"));
         }
     }
 }
